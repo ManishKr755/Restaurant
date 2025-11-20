@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | The Grand Eatery</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    #login-screen {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #dashboard {
+      display: none;
+      padding: 20px;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    .card {
+      border-radius: 10px;
+    }
+    .content-section {
+      margin-bottom: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="login-screen">
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-4">Admin Login</h3>
+          <form id="login-form">
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input type="text" class="form-control" id="username" placeholder="Enter username" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+            </div>
+            <div id="login-error" class="text-danger mb-3" style="display:none;">Invalid credentials</div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">Login</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard">
+    <h1 class="text-center mb-4">Welcome, Admin </h1>
+
+    <!-- Reservations -->
+    <section class="content-section">
+      <h2>Reservations</h2>
+      <table class="table table-striped">
+        <thead>
+          <tr><th>Name</th><th>Phone</th><th>Date</th><th>Time</th><th>Guests</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Priya Sharma</td><td>+91 98765 43210</td><td>2024-10-26</td><td>19:30</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Menu -->
+    <section class="content-section">
+      <h2>Menu</h2>
+      
+      <table class="table table-bordered">
+        <thead><tr><th>Item</th><th>Category</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Paneer Tikka Shashlik</td><td>Appetizers</td><td>₹450</td></tr>
+          <tr><td>Dal Makhani</td><td>Main Courses</td><td>₹650</td></tr>
+          <tr><td>Gulab Jamun</td><td>Desserts</td><td>₹250</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Team -->
+    <section class="content-section">
+      <h2>Team</h2>
+      <table class="table table-bordered">
+        <thead><tr><th>Name</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Vikram Singh</td><td>Executive Chef</td></tr>
+          <tr><td>Arjun Kumar</td><td>General Manager</td></tr>
+          <tr><td>Anjali Rao</td><td>Sommelier</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="content-section">
+      <h2>Testimonials</h2>
+      <div class="list-group">
+        <div class="list-group-item">“An absolute delight! The food was exquisite.” – <strong>Priya S.</strong></div>
+        <div class="list-group-item">“Best Butter Chicken ever!” – <strong>Rohan M.</strong></div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="content-section">
+      <h2>Blog</h2>
+      <table class="table table-bordered">
+        <thead><tr><th>Title</th></tr></thead>
+        <tbody>
+          <tr><td>The Art of Spice Pairing</td></tr>
+          <tr><td>A Journey Through India’s Culinary Regions</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Partners -->
+    <section class="content-section">
+      <h2>Partners</h2>
+      <table class="table table-bordered">
+        <thead><tr><th>Name</th><th>Produce</th></tr></thead>
+        <tbody>
+          <tr><td>Green Valley Organics</td><td>Fresh Vegetables</td></tr>
+          <tr><td>Malnad Dairy Cooperative</td><td>Artisanal Dairy</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- Script -->
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const errorDiv = document.getElementById('login-error');
+
+      if (user === 'admin' && pass === 'password') {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+      } else {
+        errorDiv.style.display = 'block';
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
